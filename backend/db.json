@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@markethub.com",
+      "password": "$2a$10$S8QM3QT8KV55n4GV8asWOe9ioTuVt0mLQiWxFyz6bNRdOEMex.0py",
+      "role": "admin",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "password": "$2a$10$UWkRRVfiIOWXuBWGlatH6uGduPLVCYvEl.8QTP32P/K6r61ZnTPRC",
+      "role": "user",
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Smart Watch",
+      "description": "Water resistant smart watch with heart rate tracking",
+      "category": "electronics",
+      "image": "assets/images/placeholder.png",
+      "sellerId": 2,
+      "price": 150,
+      "stock": 25,
+      "isApproved": true,
+      "status": "approved",
+      "createdAt": "2026-12-09"
+    }
+  ],
+  "orders": []
+}
