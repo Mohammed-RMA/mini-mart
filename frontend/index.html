@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>MiniMart</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./assets/bootstrap/css/bootstrap.min.css" />
+ <link
+  rel="stylesheet"
+  href="./assets/fontawesome/css/all.min.css"
+/>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md border-bottom">
+      <div class="container">
+        <a href="#" class="navbar-brand text-primary fw-bold">MiniMart</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link active text-primary" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-3">
+            <a href="#" class="nav-link">Login</a>
+            <button class="btn btn-primary btn-sm">Register</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="bg-light py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h1 class="display-5 fw-bold">Buy and sell products easily on MiniMart</h1>
+            <p class="text-secondary my-3">
+              Discover curated products from real sellers. Shop carefully
+              selected electronics, fashion, home essentials, and more — or
+              list your own items in minutes.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-2 mb-3">
+              <button class="btn btn-primary">Browse Products</button>
+              <button class="btn btn-outline-primary">Start Selling</button>
+            </div>
+            <ul class="list-unstyled d-flex flex-wrap gap-3 small text-secondary mb-0">
+              <li>Verified Sellers</li>
+              <li>Fast Dispatch</li>
+              <li>Payment Concierge</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+          <img
+  src="./assets/images/hero.png"
+  alt="Hero"
+  class="img-fluid w-400 rounded-4 shadow-lg"
+/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+          <div>
+            <h2 class="h4 fw-bold">Popular Categories</h2>
+            <p class="text-secondary small mb-0">Explore curated selections across all your daily departments</p>
+          </div>
+          <a href="#" class="text-primary small text-decoration-none">View all categories →</a>
+        </div>
+       <div class="row g-3 justify-content-center">
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card text-center p-3 h-100">
+      <span class="fs-3"><i class="fa-solid fa-headphones"></i></span>
+      <h6 class="mt-2 mb-0">Electronics</h6>
+      <small class="text-secondary">1,240 items</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card text-center p-3 h-100">
+      <span class="fs-3"><i class="fa-solid fa-desktop"></i></span>
+      <h6 class="mt-2 mb-0">Home</h6>
+      <small class="text-secondary">980 items</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card text-center p-3 h-100">
+      <span class="fs-3"><i class="fa-regular fa-futbol"></i></span>
+      <h6 class="mt-2 mb-0">Sports</h6>
+      <small class="text-secondary">640 items</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card text-center p-3 h-100">
+      <span class="fs-3"><i class="fa-solid fa-cart-shopping"></i></span>
+      <h6 class="mt-2 mb-0">Grocery</h6>
+      <small class="text-secondary">310 items</small>
+    </div>
+  </div>
+</div>
+      </div>
+    </section>
+
+  
+    <section class="bg-light py-5" id="products">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+          <div>
+            <h2 class="h4 fw-bold">Products</h2>
+            <p class="text-secondary small mb-0"> top-rated products</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm">Browse All Products</button>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 p-2">
+              <img src="./assets/images/p1.jpg" alt="" class="card-img-top product-img" />
+              <div class="card-body p-2 d-flex flex-column">
+                <span class="badge bg-primary-subtle text-primary align-self-start">Electronics</span>
+                <h6 class="mt-2">Sony WH-1000XM4 Wireless Headphones</h6>
+                <small class="text-secondary">By AudioTech Store</small>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <strong>$199.00</strong>
+                  <button class="btn btn-primary btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="h4 fw-bold">How MiniMart Works</h2>
+          <p class="text-secondary small">Start buying or selling in three straightforward steps</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card p-4 h-100">
+            
+              <h6>1. Create an account</h6>
+              <p class="text-secondary small mb-0">Sign up in seconds with your email to start both buying and selling in one unified dashboard.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-4 h-100">
+            
+              <h6>2. List or buy products</h6>
+              <p class="text-secondary small mb-0">Publish items with photos, or browse listings from verified sellers you can trust.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-4 h-100">
+             
+              <h6>3. Complete your order</h6>
+              <p class="text-secondary small mb-0">Enjoy a clean, transparent checkout experience with fast order tracking and confirmation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pb-5">
+      <div class="container">
+        <div class="bg-dark text-white rounded-4 p-4 p-md-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis mb-2">Join Sellers Today</span>
+            <h2 class="h3 fw-bold">Turn your unused gear or craft products into income</h2>
+            <p class="small text-white-50 mb-0">Join thousands of independent sellers reaching buyers across Electronics, Fashion, Home, and more.</p>
+          </div>
+          <button class="btn btn-warning text-nowrap">Start Selling Now →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 pt-5 pb-3">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <h5 class="text-white">MiniMart</h5>
+            <p class="small">A trusted online marketplace where people buy and sell great products with confidence.</p>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white">Marketplace</h6>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Browse</a>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Services</a>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Categories</a>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white">Account</h6>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Login</a>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Register</a>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Seller Dashboard</a>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white">Admin</h6>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Admin Portal</a>
+            <a href="#" class="d-block small text-white-50 text-decoration-none">Reports</a>
+          </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+          <span>© 2026 MiniMart All rights reserved.</span>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a>
+            <a href="#" class="text-white-50 text-decoration-none">Terms of Service</a>
+            <a href="#" class="text-white-50 text-decoration-none">Help Center</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

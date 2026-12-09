@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "server": "json-server-auth --watch backend/db.json --port 3000"
+    "server": "concurrently \"json-server-auth --watch backend/db.json --port 3000\" \"http-server frontend -p 5500\""
   },
   "repository": {
     "type": "git",
@@ -18,9 +18,15 @@
   },
   "homepage": "https://github.com/Mohammed-RMA/mini-mart#readme",
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.9",
     "express": "^4.18.2",
     "json-server": "^0.17.4",
     "json-server-auth": "^2.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "http-server": "^14.1.1"
   }
 }
