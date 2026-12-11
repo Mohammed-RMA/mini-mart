@@ -17,10 +17,15 @@
         <li class="nav-item">
           <a class="nav-link" data-page-link="products" data-site-link="pages/products.html" href="../pages/products.html">Products</a>
         </li>
+         <li class="nav-item">
+          <a class="nav-link d-none" data-auth-dashboard href="#">Dashboard</a>
+        </li>
       </ul>
       <div class="d-flex align-items-center gap-3">
-        <a href="#" class="nav-link" data-site-link="pages/login.html">Login</a>
-        <a href="#" class="btn btn-primary btn-sm" data-site-link="pages/register.html">Register</a>
+        <span class="small text-secondary d-none" data-auth-name></span>
+        <a href="#" class="nav-link" data-auth-link="login" data-site-link="pages/login.html">Login</a>
+        <a href="#" class="btn btn-primary btn-sm" data-auth-link="register" data-site-link="pages/register.html">Register</a>
+        <button class="btn btn-outline-secondary btn-sm d-none" type="button" data-auth-logout>Logout</button>
       </div>
     </div>
   </div>

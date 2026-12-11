@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Product | MiniMart</title>
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css" />
+  </head>
+  <body class="bg-light">
+    <main class="container py-4 py-md-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <a href="user-dashboard.html?section=products" class="text-decoration-none small">
+            <i class="fa-solid fa-arrow-left me-1"></i>Back to your products
+          </a>
+          <h1 class="h3 fw-bold mt-2 mb-1">Add a new product</h1>
+          <p class="text-secondary mb-0">New products are submitted for admin approval.</p>
+        </div>
+        <a href="../index.html" class="btn btn-outline-secondary">Store home page</a>
+      </div>
+
+      <div id="form-alert" class="alert d-none" role="alert"></div>
+
+      <form id="product-form" class="card border-0 shadow-sm">
+        <div class="card-body p-3 p-md-4">
+          <input type="hidden" name="sellerId" value="" />
+          <input type="hidden" name="isApproved" value="false" />
+
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label for="product-title" class="form-label">Product name</label>
+              <input id="product-title" name="title" class="form-control" type="text" maxlength="100" required />
+            </div>
+            <div class="col-md-4">
+              <label for="product-category" class="form-label">Category</label>
+              <select id="product-category" name="category" class="form-select" required>
+                <option value="">Choose a category</option>
+                <option value="electronics">Electronics</option>
+                <option value="sports">Sports</option>
+                <option value="home">Home</option>
+                <option value="grocery">Grocery</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="product-description" class="form-label">Description</label>
+              <textarea id="product-description" name="description" class="form-control" rows="4" maxlength="1000" required></textarea>
+            </div>
+            <div class="col-12">
+              <label for="product-image" class="form-label">Image URL</label>
+              <input id="product-image" name="image" class="form-control" type="url" placeholder="https://example.com/product.jpg" required />
+            </div>
+            <div class="col-md-6">
+              <label for="product-price" class="form-label">Price</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input id="product-price" name="price" class="form-control" type="number" min="0.01" step="0.01" required />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="product-stock" class="form-label">Stock quantity</label>
+              <input id="product-stock" name="stock" class="form-control" type="number" min="0" step="1" required />
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button id="submit-product" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-plus me-2"></i>Add product for approval
+            </button>
+            <a class="btn btn-outline-secondary" href="user-dashboard.html?section=products">Cancel</a>
+          </div>
+        </div>
+      </form>
+    </main>
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/add-product.js"></script>
+  </body>
+</html>

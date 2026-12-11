@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Admin Dashboard | MiniMart</title>
+
+ 
+  <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css" />
+
+
+  <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css" />
+</head>
+
+<body class="bg-light text-dark">
+
+  <div class="container-fluid min-vh-100">
+    <div class="row min-vh-100">
+
+    
+      <aside class="col-12 col-lg-2 bg-dark text-white p-3 d-flex flex-column">
+
+   
+        <a href="../index.html"
+           class="d-flex align-items-center gap-2 text-white text-decoration-none mb-4">
+
+          <span class="bg-primary rounded-3 p-2">
+            <i class="fa-solid fa-store"></i>
+          </span>
+
+          <span class="fw-bold">
+            MiniMart
+            <small class="d-block text-secondary">ADMIN</small>
+          </span>
+
+        </a>
+
+       
+
+        <nav class="nav flex-row flex-lg-column gap-2"
+             aria-label="Admin navigation">
+
+          <button
+            class="nav-link active text-white text-start rounded-2"
+            type="button"
+            data-section="overview">
+
+            <i class="fa-solid fa-chart-pie me-2"></i>
+            Dashboard
+          </button>
+
+          <button
+            class="nav-link text-white text-start rounded-2"
+            type="button"
+            data-section="users">
+
+            <i class="fa-solid fa-users me-2"></i>
+            Users
+          </button>
+
+          <button
+            class="nav-link text-white text-start rounded-2"
+            type="button"
+            data-section="products">
+
+            <i class="fa-solid fa-box me-2"></i>
+            Products
+          </button>
+
+          <button
+            class="nav-link text-white text-start rounded-2"
+            type="button"
+            data-section="orders">
+
+            <i class="fa-solid fa-receipt me-2"></i>
+            Orders
+          </button>
+
+        </nav>
+
+
+        <a href="../index.html"
+           class="text-white text-decoration-none mt-lg-auto pt-3 small">
+
+          <i class="fa-solid fa-arrow-left me-2"></i>
+          Back to store
+
+        </a>
+
+      </aside>
+
+
+    
+      <main class="col-12 col-lg-10 p-0">
+
+     
+
+
+    
+        <div class="container-fluid p-3 p-md-4">
+
+        
+          <div id="admin-alert"
+               class="alert d-none"
+               role="alert">
+          </div>
+
+
+
+          <div id="loading-state" class="text-center py-5">
+
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+
+            <p class="text-secondary mt-2 mb-0">
+              Loading dashboard data...
+            </p>
+
+          </div>
+
+
+   
+          <div id="dashboard-content" class="d-none">
+
+
+         
+            <section id="overview-section" class="admin-section ">
+
+              <div class="mb-4">
+                <h1 class="h3 fw-bold mb-1">Dashboard</h1>
+
+                <p class="text-secondary mb-0">
+                  A quick overview of your marketplace.
+                </p>
+              </div>
+
+
+   
+              <div class="row g-3">
+
+   
+
+                <div class="col-sm-6 col-xl-3">
+                  <article class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+
+                      <span class="d-inline-flex align-items-center justify-content-center
+                                   bg-primary-subtle text-primary rounded-3 p-2">
+
+                        <i class="fa-solid fa-users fs-5"></i>
+
+                      </span>
+
+                      <p class="text-secondary small mt-3 mb-1">
+                        Total users
+                      </p>
+
+                      <strong id="overview-users" class="fs-3">0</strong>
+
+                    </div>
+                  </article>
+                </div>
+
+
+        
+                <div class="col-sm-6 col-xl-3">
+                  <article class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+
+                      <span class="d-inline-flex align-items-center justify-content-center
+                                   bg-success-subtle text-success rounded-3 p-2">
+
+                        <i class="fa-solid fa-box fs-5"></i>
+
+                      </span>
+
+                      <p class="text-secondary small mt-3 mb-1">
+                        Approved products
+                      </p>
+
+                      <strong id="overview-products" class="fs-3">0</strong>
+
+                    </div>
+                  </article>
+                </div>
+
+
+           
+                <div class="col-sm-6 col-xl-3">
+                  <article class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+
+                      <span class="d-inline-flex align-items-center justify-content-center
+                                   bg-warning-subtle text-warning rounded-3 p-2">
+
+                        <i class="fa-solid fa-receipt fs-5"></i>
+
+                      </span>
+
+                      <p class="text-secondary small mt-3 mb-1">
+                        Orders
+                      </p>
+
+                      <strong id="overview-orders" class="fs-3">0</strong>
+
+                    </div>
+                  </article>
+                </div>
+
+
+          
+                <div class="col-sm-6 col-xl-3">
+                  <article class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+
+                      <span class="d-inline-flex align-items-center justify-content-center
+                                   bg-danger-subtle text-danger rounded-3 p-2">
+
+                        <i class="fa-solid fa-user-slash fs-5"></i>
+
+                      </span>
+
+                      <p class="text-secondary small mt-3 mb-1">
+                        Inactive users
+                      </p>
+
+                      <strong id="overview-inactive" class="fs-3">0</strong>
+
+                    </div>
+                  </article>
+                </div>
+
+              </div>
+
+
+
+              <div class="card border-0 shadow-sm mt-4">
+
+                <div class="card-body p-4">
+
+                  <h2 class="h5 fw-bold">
+                    Manage your marketplace
+                  </h2>
+
+                  <p class="text-secondary mb-0">
+                    Use the menu to manage user access, review product
+                    approvals, and view customer orders.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+
+
+            <section id="users-section" class="admin-section d-none">
+
+       
+              <div class="d-flex flex-column flex-md-row
+                          justify-content-between align-items-md-center
+                          gap-3 mb-4">
+
+                <div>
+                  <h1 class="h3 fw-bold mb-1">
+                    User Management
+                  </h1>
+
+                  <p class="text-secondary mb-0">
+                    Review accounts and change their access status.
+                  </p>
+                </div>
+
+                <div class="input-group w-100" style="max-width: 340px;">
+
+                  <span class="input-group-text bg-white">
+                    <i class="fa-solid fa-magnifying-glass text-secondary"></i>
+                  </span>
+
+                  <input
+                    id="user-search"
+                    class="form-control"
+                    type="search"
+                    placeholder="Search name or email"
+                    aria-label="Search users"
+                  />
+
+                </div>
+
+              </div>
+
+
+       
+              <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                      <p class="small text-secondary mb-1">
+                        Total users
+                      </p>
+
+                      <strong id="user-total" class="fs-3">0</strong>
+
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                      <p class="small text-secondary mb-1">
+                        Active users
+                      </p>
+
+                      <strong id="user-active" class="fs-3 text-success">
+                        0
+                      </strong>
+
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                      <p class="small text-secondary mb-1">
+                        Inactive users
+                      </p>
+
+                      <strong id="user-inactive" class="fs-3 text-danger">
+                        0
+                      </strong>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+
+         
+              <div class="card border-0 shadow-sm overflow-hidden">
+
+                <div class="table-responsive">
+
+                  <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                      <tr>
+                        <th class="px-3 py-3">User</th>
+                        <th class="py-3">Email</th>
+                        <th class="py-3">Role</th>
+                        <th class="py-3">Status</th>
+                        <th class="text-end px-3 py-3">Action</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="users-table"></tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+
+       
+            <section id="products-section" class="admin-section d-none">
+
+      
+              <div class="d-flex flex-column flex-md-row
+                          justify-content-between align-items-md-center
+                          gap-3 mb-4">
+
+                <div>
+                  <h1 class="h3 fw-bold mb-1">
+                    Product Management
+                  </h1>
+
+                  <p class="text-secondary mb-0">
+                    Approve products to make them visible in the storefront.
+                  </p>
+                </div>
+
+                <div class="input-group w-100" style="max-width: 340px;">
+
+                  <span class="input-group-text bg-white">
+                    <i class="fa-solid fa-magnifying-glass text-secondary"></i>
+                  </span>
+
+                  <input
+                    id="product-search"
+                    class="form-control"
+                    type="search"
+                    placeholder="Search products"
+                    aria-label="Search products"
+                  />
+
+                </div>
+
+              </div>
+
+
+         
+              <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                      <p class="small text-secondary mb-1">
+                        Total products
+                      </p>
+
+                      <strong id="product-total" class="fs-3">0</strong>
+
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                      <p class="small text-secondary mb-1">
+                        Approved
+                      </p>
+
+                      <strong id="product-approved" class="fs-3 text-success">
+                        0
+                      </strong>
+
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="col-md-4">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                      <p class="small text-secondary mb-1">
+                        Pending approval
+                      </p>
+
+                      <strong id="product-pending" class="fs-3 text-warning">
+                        0
+                      </strong>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+
+    
+              <div class="card border-0 shadow-sm overflow-hidden">
+
+                <div class="table-responsive">
+
+                  <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                      <tr>
+                        <th class="px-3 py-3">Product</th>
+                        <th class="py-3">Category</th>
+                        <th class="py-3">Price</th>
+                        <th class="py-3">Stock</th>
+                        <th class="py-3">Status</th>
+                        <th class="text-end px-3 py-3">Action</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="products-table"></tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+
+
+            <section id="orders-section" class="admin-section d-none">
+
+        
+              <div class="d-flex flex-column flex-md-row
+                          justify-content-between align-items-md-center
+                          gap-2 mb-4">
+
+                <div>
+                  <h1 class="h3 fw-bold mb-1">
+                    Orders
+                  </h1>
+
+                  <p class="text-secondary mb-0">
+                    View orders placed through the marketplace.
+                  </p>
+                </div>
+
+                <span id="order-count" class="text-secondary small"></span>
+
+              </div>
+
+
+        
+              <div class="card border-0 shadow-sm overflow-hidden">
+
+                <div class="table-responsive">
+
+                  <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+                      <tr>
+                        <th class="px-3 py-3">Order</th>
+                        <th class="py-3">Customer</th>
+                        <th class="py-3">Items</th>
+                        <th class="py-3">Total</th>
+                        <th class="py-3">Status</th>
+                        <th class="py-3">Date</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="orders-table"></tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+          </div>
+       
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+
+
+  <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+
+  <script src="../assets/js/admin-dashboard.js"></script>
+
+</body>
+</html>

@@ -43,10 +43,9 @@ function displayProduct(product) {
     <i class="fa-solid fa-arrow-left me-2"></i>Back to Products
   </a>
 
-  <button id="add-to-cart" class="btn btn-primary" 
-          ${Number(product.stock) <= 0 ? "disabled" : ""}>
+  <button class="btn btn-primary" type="button" disabled aria-disabled="true">
     <i class="fa-solid fa-cart-plus me-2"></i>
-    Add to Cart
+    buy now
   </button>
 </div>
             

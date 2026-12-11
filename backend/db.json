@@ -1,19 +1,18 @@
-
 {
   "users": [
     {
       "id": 1,
-      "name": "Admin User",
-      "email": "admin@markethub.com",
-      "password": "$2a$10$S8QM3QT8KV55n4GV8asWOe9ioTuVt0mLQiWxFyz6bNRdOEMex.0py",
+      "name": "Admin",
+      "email": "admin@gmail.com",
+      "password": "$2b$10$rDqUu6xnMgDBZ1/VFH6bbubtNGx4sU3Fant9rkZVufb0Amkb/g5X2",
       "role": "admin",
       "isActive": true
     },
     {
       "id": 2,
       "name": "Jane Doe",
-      "email": "jane@example.com",
-      "password": "$2a$10$UWkRRVfiIOWXuBWGlatH6uGduPLVCYvEl.8QTP32P/K6r61ZnTPRC",
+      "email": "jane@gmail.com",
+      "password": "$2b$10$GJHpkwpAj/jIMdWwDtQnJeA1.UQERLl3tGWGglSMvqfShOX2e9LlS",
       "role": "user",
       "isActive": true
     }
@@ -28,7 +27,7 @@
       "sellerId": 2,
       "price": 150,
       "stock": 25,
-      "isApproved": true
+      "isApproved": false
     },
     {
       "id": "b92e4d31-8c53-4ea2-af76-3a9b7d21c402",
@@ -38,7 +37,7 @@
       "image": "data:image/png;base64,BASE64_IMAGE_DATA",
       "sellerId": 2,
       "price": 95,
-      "stock": 18,
+      "stock": 17,
       "isApproved": true
     },
     {
@@ -49,7 +48,7 @@
       "image": "data:image/png;base64,BASE64_IMAGE_DATA",
       "sellerId": 2,
       "price": 65,
-      "stock": 30,
+      "stock": 26,
       "isApproved": true
     },
     {
@@ -61,7 +60,7 @@
       "sellerId": 2,
       "price": 110,
       "stock": 14,
-      "isApproved": true
+      "isApproved": false
     },
     {
       "id": "e25b7064-bf86-41d5-92a9-6dce0a54f705",
@@ -115,7 +114,7 @@
       "image": "data:image/png;base64,BASE64_IMAGE_DATA",
       "sellerId": 2,
       "price": 28,
-      "stock": 35,
+      "stock": 34,
       "isApproved": true
     },
     {
@@ -370,7 +369,26 @@
       "price": 6,
       "stock": 18,
       "isApproved": true
+    },
+    {
+      "id": "32b94ea8-c664-4173-babb-c327e3592b59",
+      "title": "ada",
+      "description": "esfaafswea",
+      "category": "electronics",
+      "image": "https://gratisography.com/photo/moon-robot/",
+      "sellerId": 2,
+      "price": 12,
+      "stock": 213,
+      "isApproved": true
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "id": 1,
+      "productId": "a81f3c20-7b42-4d91-9e65-2f8a6c10b301",
+      "userId": 2,
+      "quantity": 1,
+      "totalAmount": 150
+    }
+  ]
 }

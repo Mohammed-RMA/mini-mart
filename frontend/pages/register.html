@@ -22,7 +22,9 @@
         <p class="text-secondary mb-0">Join MiniMart to start buying curated items and selling your own products.</p>
       </header>
 
-      <form>
+      <div id="register-alert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+      <form id="register-form" method="post">
         <div class="mb-3">
           <label for="full-name" class="form-label small fw-semibold">Full Name</label>
           <input
@@ -43,7 +45,7 @@
             class="form-control"
             type="email"
             name="email"
-            placeholder="jane@minimart.com"
+            placeholder="jane@gmail.com"
             autocomplete="email"
             required
           />
@@ -57,9 +59,11 @@
               class="form-control"
               type="password"
               name="password"
-              placeholder="Minimum 8 characters"
+              placeholder="P@ssword123"
               autocomplete="new-password"
+
               minlength="8"
+              pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@$!%*?&#]).{8,}"
               required
             />
             <button class="btn btn-outline-secondary btn-password-toggle" type="button" aria-label="Show password" data-password-toggle>
@@ -79,6 +83,7 @@
               placeholder="Re-enter your password"
               autocomplete="new-password"
               minlength="8"
+         pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@$!%*?&#]).{8,}"
               required
             />
             <button class="btn btn-outline-secondary btn-password-toggle" type="button" aria-label="Show password" data-password-toggle>

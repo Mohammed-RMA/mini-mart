@@ -21,7 +21,9 @@
         <p class="text-secondary mb-0">Sign in to manage your listings, track orders, and shop curated products.</p>
       </header>
 
-      <form>
+      <div id="login-alert" class="alert d-none" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" method="post">
         <div class="mb-3">
           <label for="login-email" class="form-label small fw-semibold">Email address</label>
           <input
@@ -58,7 +60,7 @@
 
      
 
-        <button class="btn btn-primary w-100" type="submit">Sign In to MiniMart</button>
+        <button id="login-submit" class="btn btn-primary w-100" type="submit">Sign In to MiniMart</button>
       </form>
 
       <p class="mt-4 mb-0 text-secondary small text-center">
