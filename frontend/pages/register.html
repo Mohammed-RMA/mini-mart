@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Account</title>
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css" />
+    
+  </head>
+  <body class="min-vh-100 d-flex flex-column bg-white" data-site-root="../">
+    <div id="navbar"></div>
+    <div class="flex-grow-1 w-100 d-flex align-items-center justify-content-center px-3 py-4">
+      <main class="card col-12 col-sm-10 col-md-8 col-lg-5 border-0 shadow-sm rounded-4 p-4 p-md-5">
+      <a class="auth-brand d-inline-flex align-items-center gap-2 mb-4 text-decoration-none text-dark fw-bold fs-5" href="../index.html" aria-label="MiniMart home">
+        <span class="auth-brand-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+        <span>Mini<span class="auth-brand-accent">Mart</span></span>
+      </a>
+
+      <header class="mb-4">
+        <h1 class="h3 fw-bold">Create Account</h1>
+        <p class="text-secondary mb-0">Join MiniMart to start buying curated items and selling your own products.</p>
+      </header>
+
+      <form>
+        <div class="mb-3">
+          <label for="full-name" class="form-label small fw-semibold">Full Name</label>
+          <input
+            id="full-name"
+            class="form-control"
+            type="text"
+            name="name"
+            placeholder="Jane Miller"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="register-email" class="form-label small fw-semibold">Email address</label>
+          <input
+            id="register-email"
+            class="form-control"
+            type="email"
+            name="email"
+            placeholder="jane@minimart.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="register-password" class="form-label small fw-semibold">Password</label>
+          <div class="input-group">
+            <input
+              id="register-password"
+              class="form-control"
+              type="password"
+              name="password"
+              placeholder="Minimum 8 characters"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+            <button class="btn btn-outline-secondary btn-password-toggle" type="button" aria-label="Show password" data-password-toggle>
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="confirm-password" class="form-label small fw-semibold">Confirm Password</label>
+          <div class="input-group">
+            <input
+              id="confirm-password"
+              class="form-control"
+              type="password"
+              name="confirm-password"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+            <button class="btn btn-outline-secondary btn-password-toggle" type="button" aria-label="Show password" data-password-toggle>
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Create MiniMart Account</button>
+      </form>
+
+      <p class="mt-4 mb-0 text-secondary small text-center">
+        Already have an account?
+        <a class="auth-link fw-semibold text-decoration-none" href="./login.html">Login here</a>
+      </p>
+      </main>
+    </div>
+
+    <div id="footer"></div>
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/layout.js" defer></script>
+  </body>
+</html>

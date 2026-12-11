@@ -1,3 +1,4 @@
+
 {
   "users": [
     {
@@ -19,17 +20,356 @@
   ],
   "products": [
     {
-      "id": 1,
+      "id": "a81f3c20-7b42-4d91-9e65-2f8a6c10b301",
       "title": "Smart Watch",
       "description": "Water resistant smart watch with heart rate tracking",
       "category": "electronics",
-      "image": "assets/images/placeholder.png",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
       "sellerId": 2,
       "price": 150,
       "stock": 25,
-      "isApproved": true,
-      "status": "approved",
-      "createdAt": "2026-12-09"
+      "isApproved": true
+    },
+    {
+      "id": "b92e4d31-8c53-4ea2-af76-3a9b7d21c402",
+      "title": "Wireless Headphones",
+      "description": "Premium wireless headphones with noise cancellation",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 95,
+      "stock": 18,
+      "isApproved": true
+    },
+    {
+      "id": "c03f5e42-9d64-4fb3-b087-4bac8e32d503",
+      "title": "Bluetooth Speaker",
+      "description": "Portable Bluetooth speaker with rich sound",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 65,
+      "stock": 30,
+      "isApproved": true
+    },
+    {
+      "id": "d14a6f53-ae75-40c4-8198-5cbd9f43e604",
+      "title": "Mechanical Keyboard",
+      "description": "Compact mechanical keyboard with tactile keys",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 110,
+      "stock": 14,
+      "isApproved": true
+    },
+    {
+      "id": "e25b7064-bf86-41d5-92a9-6dce0a54f705",
+      "title": "Wireless Mouse",
+      "description": "Ergonomic wireless mouse with adjustable sensitivity",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 35,
+      "stock": 42,
+      "isApproved": true
+    },
+    {
+      "id": "f36c8175-c097-42e6-a3ba-7edf1b65a806",
+      "title": "Power Bank",
+      "description": "10000mAh portable power bank with dual USB output",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 48,
+      "stock": 27,
+      "isApproved": true
+    },
+    {
+      "id": "047d9286-d1a8-43f7-b4cb-8f102c76b907",
+      "title": "Smartphone",
+      "description": "Modern smartphone with a bright display and high quality camera",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 520,
+      "stock": 9,
+      "isApproved": true
+    },
+    {
+      "id": "158ea397-e2b9-4408-85dc-9013d087ca08",
+      "title": "Laptop",
+      "description": "Lightweight laptop for study and everyday work",
+      "category": "electronics",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 890,
+      "stock": 6,
+      "isApproved": true
+    },
+    {
+      "id": "269fb4a8-f3ca-4519-96ed-a124e198db09",
+      "title": "Football",
+      "description": "Durable size 5 football for outdoor matches",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 28,
+      "stock": 35,
+      "isApproved": true
+    },
+    {
+      "id": "37a0c5b9-04db-462a-a7fe-b235f2a9ec10",
+      "title": "Basketball",
+      "description": "Official size basketball with textured grip",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 32,
+      "stock": 22,
+      "isApproved": true
+    },
+    {
+      "id": "48b1d6ca-15ec-473b-b80f-c34603bafd11",
+      "title": "Adjustable Dumbbells",
+      "description": "Pair of adjustable dumbbells for home workouts",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 85,
+      "stock": 12,
+      "isApproved": true
+    },
+    {
+      "id": "59c2e7db-26fd-484c-91a1-d45714cb0e12",
+      "title": "Yoga Mat",
+      "description": "Non slip exercise mat for yoga and stretching",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 24,
+      "stock": 40,
+      "isApproved": true
+    },
+    {
+      "id": "6ad3f8ec-370e-495d-a2b2-e56825dc1f13",
+      "title": "Running Shoes",
+      "description": "Lightweight running shoes for everyday training",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 76,
+      "stock": 16,
+      "isApproved": true
+    },
+    {
+      "id": "7be409fd-481f-4a6e-b3c3-f67936ed2014",
+      "title": "Tennis Racket",
+      "description": "Balanced tennis racket for beginner players",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 58,
+      "stock": 11,
+      "isApproved": true
+    },
+    {
+      "id": "8cf51a0e-5920-4b7f-84d4-07a047fe3115",
+      "title": "Sports Water Bottle",
+      "description": "Reusable leak resistant water bottle",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 15,
+      "stock": 50,
+      "isApproved": true
+    },
+    {
+      "id": "9d062b1f-6a31-4c80-95e5-18b1580f4216",
+      "title": "Jump Rope",
+      "description": "Adjustable skipping rope with comfortable handles",
+      "category": "sports",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 12,
+      "stock": 45,
+      "isApproved": true
+    },
+    {
+      "id": "ae173c20-7b42-4d91-a6f6-29c269105317",
+      "title": "Table Lamp",
+      "description": "Modern bedside table lamp with warm lighting",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 42,
+      "stock": 19,
+      "isApproved": true
+    },
+    {
+      "id": "bf284d31-8c53-4ea2-b708-3ad37a216418",
+      "title": "Coffee Maker",
+      "description": "Compact drip coffee maker for home brewing",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 79,
+      "stock": 8,
+      "isApproved": true
+    },
+    {
+      "id": "c0395e42-9d64-4fb3-8819-4be48b327519",
+      "title": "Decorative Cushion Set",
+      "description": "Set of two soft decorative cushions",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 30,
+      "stock": 24,
+      "isApproved": true
+    },
+    {
+      "id": "d14a6f53-ae75-40c4-992a-5cf59c438620",
+      "title": "Wall Clock",
+      "description": "Minimalist wall clock with modern design",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 26,
+      "stock": 17,
+      "isApproved": true
+    },
+    {
+      "id": "e25b7064-bf86-41d5-a3ba-6dce0a549721",
+      "title": "Storage Organizer",
+      "description": "Multi purpose storage organizer for home",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 22,
+      "stock": 31,
+      "isApproved": true
+    },
+    {
+      "id": "f36c8175-c097-42e6-b4cb-7edf1b65a822",
+      "title": "Kitchen Blender",
+      "description": "Multi speed kitchen blender for smoothies",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 64,
+      "stock": 10,
+      "isApproved": true
+    },
+    {
+      "id": "047d9286-d1a8-43f7-85dc-8f102c76b923",
+      "title": "Bed Sheet Set",
+      "description": "Soft bed sheet set for comfortable everyday use",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 55,
+      "stock": 13,
+      "isApproved": true
+    },
+    {
+      "id": "158ea397-e2b9-4408-96ed-9013d087ca24",
+      "title": "Decorative Vase",
+      "description": "Elegant decorative vase for home styling",
+      "category": "home",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 19,
+      "stock": 28,
+      "isApproved": true
+    },
+    {
+      "id": "269fb4a8-f3ca-4519-a7fe-a124e198db25",
+      "title": "Fresh Apples",
+      "description": "Crisp fresh apples in a one kilogram pack",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 4,
+      "stock": 60,
+      "isApproved": true
+    },
+    {
+      "id": "37a0c5b9-04db-462a-b8fe-b235f2a9ec26",
+      "title": "Fresh Milk",
+      "description": "One liter carton of fresh full fat milk",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 2,
+      "stock": 45,
+      "isApproved": true
+    },
+    {
+      "id": "48b1d6ca-15ec-473b-c90f-c34603bafd27",
+      "title": "Basmati Rice",
+      "description": "Premium long grain basmati rice one kilogram",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 5,
+      "stock": 38,
+      "isApproved": true
+    },
+    {
+      "id": "59c2e7db-26fd-484c-81a1-d45714cb0e28",
+      "title": "Olive Oil",
+      "description": "Extra virgin olive oil in a 500ml bottle",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 12,
+      "stock": 20,
+      "isApproved": true
+    },
+    {
+      "id": "6ad3f8ec-370e-495d-a2b2-e56825dc1f29",
+      "title": "Pasta",
+      "description": "Durum wheat pasta in a 500g pack",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 2,
+      "stock": 55,
+      "isApproved": true
+    },
+    {
+      "id": "7be409fd-481f-4a6e-b3c3-f67936ed2030",
+      "title": "Ground Coffee",
+      "description": "Rich roasted ground coffee in a 250g pack",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 7,
+      "stock": 26,
+      "isApproved": true
+    },
+    {
+      "id": "8cf51a0e-5920-4b7f-94d4-07a047fe3131",
+      "title": "Orange Juice",
+      "description": "Refreshing orange juice in a one liter carton",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 3,
+      "stock": 33,
+      "isApproved": true
+    },
+    {
+      "id": "9d062b1f-6a31-4c80-a5e5-18b1580f4232",
+      "title": "Breakfast Cereal",
+      "description": "Crunchy breakfast cereal in a family size pack",
+      "category": "grocery",
+      "image": "data:image/png;base64,BASE64_IMAGE_DATA",
+      "sellerId": 2,
+      "price": 6,
+      "stock": 18,
+      "isApproved": true
     }
   ],
   "orders": []

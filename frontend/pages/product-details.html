@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Product Details</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body data-site-root="../" data-page="product-details">
+    <div id="navbar"></div>
+
+    <main class="bg-light py-4 py-md-5">
+      <div class="container">
+        <nav class="mb-3" aria-label="Breadcrumb">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="product-breadcrumb">
+              Product details
+            </li>
+          </ol>
+        </nav>
+
+        <div id="product-details">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+              <div class="spinner-border text-primary" role="status"></div>
+              <p class="text-secondary mt-2 mb-0">Loading product details...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/layout.js" defer></script>
+    <script src="../assets/js/product-details.js" defer></script>
+  </body>
+</html>

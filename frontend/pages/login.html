@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css" />
+  </head>
+  <body class="min-vh-100 d-flex flex-column bg-white" data-site-root="../">
+    <div id="navbar"></div>
+    <div class="flex-grow-1 w-100 d-flex align-items-center justify-content-center px-3 py-4">
+      <main class="card col-12 col-sm-10 col-md-8 col-lg-5 border-0 shadow-sm rounded-4 p-4 p-md-5">
+      <a class="auth-brand d-inline-flex align-items-center gap-2 mb-4 text-decoration-none text-dark fw-bold fs-5" href="../index.html" aria-label="MiniMart home">
+        <span class="auth-brand-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+        <span>Mini<span class="auth-brand-accent">Mart</span></span>
+      </a>
+
+      <header class="mb-4">
+        <h1 class="h3 fw-bold">Welcome back</h1>
+        <p class="text-secondary mb-0">Sign in to manage your listings, track orders, and shop curated products.</p>
+      </header>
+
+      <form>
+        <div class="mb-3">
+          <label for="login-email" class="form-label small fw-semibold">Email address</label>
+          <input
+            id="login-email"
+            class="form-control"
+            type="email"
+            name="email"
+            placeholder="jane.miller@minimart.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <label for="login-password" class="form-label small fw-semibold">Password</label>
+            <a class="auth-link small text-decoration-none" href="#">Forgot password?</a>
+          </div>
+          <div class="input-group">
+            <input
+              id="login-password"
+              class="form-control"
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button class="btn btn-outline-secondary btn-password-toggle" type="button" aria-label="Show password" data-password-toggle>
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+     
+
+        <button class="btn btn-primary w-100" type="submit">Sign In to MiniMart</button>
+      </form>
+
+      <p class="mt-4 mb-0 text-secondary small text-center">
+        Don't have an account?
+        <a class="auth-link fw-semibold text-decoration-none" href="./register.html?v=7">Create an account</a>
+      </p>
+      </main>
+    </div>
+
+    <div id="footer"></div>
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/layout.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Products</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css" />
+  </head>
+  <body data-site-root="../" data-page="products">
+    <div id="navbar"></div>
+
+    <main class="products-page py-4 py-md-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+
+            <h1 class="h3 fw-bold mb-1">Explore Products</h1>
+            <p class="text-secondary small mb-0">Browse verified listings across all categories</p>
+          </div>
+          <p class="small text-secondary mb-0" id="products-count" aria-live="polite">
+            Loading products...
+          </p>
+        </div>
+
+        <div class="product-toolbar bg-white rounded-3 border p-2 mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-5">
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                  <i class="fa-solid fa-magnifying-glass text-secondary"></i>
+                </span>
+                <input
+                  type="search"
+                  class="form-control border-start-0"
+                  id="product-search"
+                  placeholder="Search products by name or keyword..."
+                  aria-label="Search products"
+                />
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <select class="form-select" id="category-filter" aria-label="Filter by category">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <select class="form-select" id="product-sort" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-1 d-grid">
+              <button class="btn btn-outline-secondary" type="button" aria-label="Shopping bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3" id="products-grid">
+          <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="text-secondary mt-2">Loading products...</p>
+          </div>
+        </div>
+
+        <nav class="mt-4" aria-label="Product pages">
+          <ul class="pagination justify-content-center mb-0" id="products-pagination"></ul>
+        </nav>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/layout.js" defer></script>
+    <script src="../assets/js/products.js" defer></script>
+  </body>
+</html>
