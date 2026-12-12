@@ -1,31 +1,31 @@
 <nav class="navbar navbar-expand-md border-bottom bg-white">
   <div class="container">
-    <a href="#" class="navbar-brand fw-bold d-flex align-items-center gap-2" data-site-link="index.html">
-      <span class="site-brand-icon d-inline-flex align-items-center justify-content-center rounded bg-primary text-white" style="width: 1.65rem; height: 1.65rem;">
-        <i class="fa-solid fa-store"></i>
+    <a href="../index.html" class="navbar-brand fw-bold">
+      <span class="site-brand-icon ">
+       <i class="fa-solid fa-store" style="color: #0B5ED7;"></i>
       </span>
-      MiniMart
+       Mini<span class="text-primary">Mart</span>
     </a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#menu">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav mx-auto">
         <li class="nav-item">
-          <a class="nav-link" data-page-link="home" data-site-link="index.html" href="#">Home</a>
+          <a class="nav-link" href="../index.html">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" data-page-link="products" data-site-link="pages/products.html" href="../pages/products.html">Products</a>
-        </li>
-         <li class="nav-item">
-          <a class="nav-link d-none" data-auth-dashboard href="#">Dashboard</a>
+          <a class="nav-link" href="../pages/products.html">Products</a>
         </li>
       </ul>
-      <div class="d-flex align-items-center gap-3">
-        <span class="small text-secondary d-none" data-auth-name></span>
-        <a href="#" class="nav-link" data-auth-link="login" data-site-link="pages/login.html">Login</a>
-        <a href="#" class="btn btn-primary btn-sm" data-auth-link="register" data-site-link="pages/register.html">Register</a>
-        <button class="btn btn-outline-secondary btn-sm d-none" type="button" data-auth-logout>Logout</button>
+      <div class="navbar-nav align-items-center gap-2">
+        <a href="../pages/login.html" class="nav-link">Login</a>
+
+        <a href="../pages/register.html" class="btn btn-primary btn-sm">
+          Register
+        </a>
       </div>
     </div>
   </div>

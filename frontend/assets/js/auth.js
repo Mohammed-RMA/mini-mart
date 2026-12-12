@@ -1,134 +1,101 @@
-document.querySelectorAll("[data-password-toggle]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const input = button.parentElement.querySelector("input");
-    const icon = button.querySelector("i");
-    const isPassword = input.type === "password";
+// toggle password 
+document.querySelectorAll("[password-toggle]").forEach(button => {
+    button.addEventListener("click", () => {
+        const input = button.parentElement.querySelector("input");
 
-    input.type = isPassword ? "text" : "password";
-    button.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
-    icon.classList.toggle("fa-eye", !isPassword);
-    icon.classList.toggle("fa-eye-slash", isPassword);
-  });
+        if (input.type === "password") {
+            input.type = "text";
+        } else {
+            input.type = "password";
+        }
+    });
 });
 
-async function getResponseError(response, fallbackMessage) {
-  const responseBody = await response.text();
-  if (!responseBody) return fallbackMessage;
 
-  try {
-    const error = JSON.parse(responseBody);
-    if (typeof error === "string") return error;
-    return error.message || fallbackMessage;
-  } catch {
-    return responseBody;
-  }
-}
-
+// register
 const registerForm = document.getElementById("register-form");
 
 if (registerForm) {
-  const registerAlert = document.getElementById("register-alert");
-  const submitButton = registerForm.querySelector('button[type="submit"]');
 
-  registerForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    registerAlert.className = "alert d-none";
-    registerAlert.textContent = "";
+    registerForm.addEventListener("submit", async event => {
+        event.preventDefault();
 
-    const formData = new FormData(registerForm);
-    const password = formData.get("password");
-    const confirmPassword = formData.get("confirm-password");
+        const name = document.getElementById("full-name").value;
+        const email = document.getElementById("register-email").value;
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const alertBox = document.getElementById("register-alert");
+        if (password !== confirmPassword) {
+            alertBox.textContent = "Passwords do not match";
+            alertBox.className = "alert alert-danger";
+            return;
+        }
 
-    if (password !== confirmPassword) {
-      registerAlert.textContent = "Passwords do not match.";
-      registerAlert.className = "alert alert-danger";
-      return;
-    }
-
-    submitButton.disabled = true;
-
-    try {
-      const response = await fetch("http://localhost:3000/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name").trim(),
-          email: formData.get("email").trim(),
-          password,
-          role: "user",
-          isActive: true
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error(await getResponseError(response, "Registration failed. Please try again."));
-      }
-
-      registerAlert.textContent = "Your account was created successfully. You can now sign in.";
-      registerAlert.className = "alert alert-success";
-      registerForm.reset();
-    } catch (error) {
-      registerAlert.textContent = error.message || "Unable to register. Make sure the backend is running.";
-      registerAlert.className = "alert alert-danger";
-      console.error(error);
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
+        const response = await fetch("http://localhost:3000/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+               id:crypto.randomUUID(),
+                name: name,
+                email: email,
+                password: password,
+                role: "user",
+                isActive: true
+            })
+        });
+        if (response.ok) {
+            alertBox.textContent = "account created successfully!";
+            alertBox.className = "alert alert-success";
+            registerForm.reset();
+        } else {
+            alertBox.textContent = "registration failed. ";
+            alertBox.className = "alert alert-danger";
+        }
+    });
 }
 
+
+// login
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
-  const loginAlert = document.getElementById("login-alert");
-  const submitButton = document.getElementById("login-submit");
 
-  loginForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    loginAlert.className = "alert d-none";
-    loginAlert.textContent = "";
-    submitButton.disabled = true;
+    loginForm.addEventListener("submit", async event => {
+        event.preventDefault();
 
-    const formData = new FormData(loginForm);
+        const email = document.getElementById("login-email").value;
+        const password = document.getElementById("login-password").value;
+        const alertBox = document.getElementById("login-alert");
 
-    try {
-      const response = await fetch("http://localhost:3000/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: formData.get("email").trim(),
-          password: formData.get("password")
-        })
-      });
+        const response = await fetch("http://localhost:3000/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
 
-      if (!response.ok) {
-        throw new Error(await getResponseError(response, "Email or password is incorrect."));
-      }
+        if (response.ok) {
 
-      const { accessToken, user } = await response.json();
-      if (user.isActive === false) {
-        throw new Error("This account is inactive. Please contact an administrator.");
-      }
-      if (user.role !== "admin" && user.role !== "user") {
-        throw new Error("This account does not have a supported role.");
-      }
+            const data = await response.json();
 
-      localStorage.setItem("accessToken", accessToken);
-      localStorage.setItem("currentUser", JSON.stringify({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        isActive: user.isActive
-      }));
+            localStorage.setItem("accessToken", data.accessToken);
+            localStorage.setItem("currentUser", JSON.stringify(data.user));
 
-      window.location.href = user.role === "admin" ? "./admin-dashboard.html" : "./user-dashboard.html";
-    } catch (error) {
-      loginAlert.textContent = error.message || "Unable to sign in. Make sure the backend is running.";
-      loginAlert.className = "alert alert-danger";
-      console.error(error);
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
+            if (data.user.role === "admin") {
+                window.location.href = "./admin-dashboard.html";
+            } else {
+                window.location.href = "./user-dashboard.html";
+            }
+
+        } else {
+            alertBox.textContent = "login failed ";
+            alertBox.className = "alert alert-danger";
+        }
+    });
 }

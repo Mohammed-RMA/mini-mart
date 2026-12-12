@@ -27,7 +27,7 @@
       "sellerId": 2,
       "price": 150,
       "stock": 25,
-      "isApproved": false
+      "isApproved": true
     },
     {
       "id": "b92e4d31-8c53-4ea2-af76-3a9b7d21c402",
