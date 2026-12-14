@@ -1,131 +1,76 @@
 const API_URL = "http://localhost:3000";
-const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-const userId = currentUser && currentUser.id;
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+const userId = currentUser?.id;
 const productsTable = document.getElementById("products-table");
 const ordersTable = document.getElementById("orders-table");
-const dashboardAlert = document.getElementById("dashboard-alert");
-const loadingState = document.getElementById("loading-state");
 const dashboardContent = document.getElementById("dashboard-content");
 
 function addCell(row, value) {
-  const cell = row.insertCell();
-  cell.textContent = value == null || value === "" ? "—" : String(value);
-  return cell;
+    const cell = row.insertCell();
+    cell.textContent = value || "—";
+    return cell;
 }
 
-function addEmptyRow(table, columns, message) {
-  table.replaceChildren();
-  const row = table.insertRow();
-  const cell = row.insertCell();
-  cell.colSpan = columns;
-  cell.className = "text-center text-secondary py-5";
-  cell.textContent = message;
-}
+//products
 function renderProducts(products) {
-  document.getElementById("product-count").textContent = products.length;
-  document.getElementById("pending-count").textContent =
-    products.filter(product => !product.isApproved).length;
+    document.getElementById("product-count").textContent = products.length;
 
-  if (!products.length) {
-    addEmptyRow(productsTable, 5, "You have not added any products yet.");
-    return;
-  }
+    document.getElementById("pending-count").textContent =
+        products.filter(product => !product.isApproved).length;
 
-  productsTable.replaceChildren();
-  products.forEach(product => {
-    const row = productsTable.insertRow();
-    const title = addCell(row, product.title);
-    title.className = "px-3 fw-semibold";
-    addCell(row, product.category);
-    addCell(row, Number.isFinite(Number(product.price)) ? `$${Number(product.price).toFixed(2)}` : "—");
-    addCell(row, product.stock);
-    const status = addCell(row, "");
-status.innerHTML = product.isApproved
-  ? '<span class="badge bg-success">Approved</span>'
-  : '<span class="badge bg-warning text-dark">Pending</span>';
-  });
+    productsTable.innerHTML = "";
+
+    products.forEach(product => {
+        const row = productsTable.insertRow();
+
+        addCell(row, product.title);
+        addCell(row, product.category);
+        addCell(row, `$${Number(product.price).toFixed(2)}`);
+        addCell(row, product.stock);
+        addCell(row, product.isApproved ? "Approved" : "Pending");
+    });
 }
 
-function getOrderItems(order) {
-  const items = Array.isArray(order.items) ? order.items : Array.isArray(order.products) ? order.products : [];
-  return items.map(item => {
-    if (typeof item === "string" || typeof item === "number") return String(item);
-    return item.title || item.name || item.productName || item.productId || "Item";
-  }).join(", ") || "—";
-}
-
+//  orders
 function renderOrders(orders) {
-  document.getElementById("order-count").textContent = orders.length;
-  if (!orders.length) {
-    addEmptyRow(ordersTable, 5, "You do not have any orders yet.");
-    return;
-  }
+    document.getElementById("order-count").textContent = orders.length;
+    ordersTable.innerHTML = "";
 
-  ordersTable.replaceChildren();
-  orders.forEach(order => {
-    const row = ordersTable.insertRow();
-    const orderId = addCell(row, `#${order.id}`);
-    orderId.className = "px-3";
-    addCell(row, getOrderItems(order));
-    const total = order.total ?? order.totalPrice ?? order.amount;
-    addCell(row, Number.isFinite(Number(total)) && total !== "" ? `$${Number(total).toFixed(2)}` : total);
-    addCell(row, ""), order.status;
-    addCell(row, order.createdAt || order.orderDate || order.date);
-  });
+    orders.forEach(order => {
+        const row = ordersTable.insertRow();
+
+        addCell(row, `#${order.id}`);
+        addCell(row, order.quantity);
+        addCell(row, `$${Number(order.totalAmount).toFixed(2)}`);
+      
+    });
 }
 
+// switching
 function showSection(section) {
-  document.querySelectorAll(".nav-link[data-section]").forEach(button => {
-    const isActive = button.dataset.section === section;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-current", isActive ? "page" : "false");
-  });
-  document.querySelectorAll(".dashboard-section").forEach(panel => {
-    panel.classList.toggle("d-none", panel.id !== `${section}-section`);
-  });
+    document.getElementById("overview-section").classList.add("d-none");
+    document.getElementById("products-section").classList.add("d-none");
+    document.getElementById("orders-section").classList.add("d-none");
+    document.getElementById(section + "-section").classList.remove("d-none");
 }
 
+// dashboard
 async function loadDashboard() {
-  if (!currentUser || currentUser.role !== "user" || !userId) {
-    window.location.replace("login.html");
-    return;
-  }
-
-  try {
-    const [productsResponse, ordersResponse] = await Promise.all([
-      fetch(`${API_URL}/products?sellerId=${encodeURIComponent(userId)}`),
-      fetch(`${API_URL}/orders`)
-    ]);
-
-    if (!productsResponse.ok || !ordersResponse.ok) {
-      throw new Error("The server could not load your dashboard data.");
+    if (!currentUser || currentUser.role !== "user") {
+        window.location.href = "login.html";
+        return;
     }
+    const productsResponse = await fetch(`${API_URL}/products?sellerId=${userId}`);
+    const ordersResponse = await fetch(`${API_URL}/orders`);
+    const allProducts = await productsResponse.json();
+    const allOrders = await ordersResponse.json();
 
-    const [products, allOrders] = await Promise.all([
-      productsResponse.json(),
-      ordersResponse.json()
-    ]);
-    const userOrders = allOrders.filter(order =>
-      String(order.userId ?? order.customerId ?? order.buyerId) === String(userId)
-    );
+    const userOrders = allOrders.filter(order => order.userId == userId);
 
-    renderProducts(products);
+    renderProducts(allProducts);
     renderOrders(userOrders);
-    loadingState.classList.add("d-none");
     dashboardContent.classList.remove("d-none");
-
-    const requestedSection = new URLSearchParams(window.location.search).get("section");
-    showSection(["overview", "products", "orders"].includes(requestedSection) ? requestedSection : "overview");
-  } catch (error) {
-    loadingState.classList.add("d-none");
-    dashboardAlert.textContent = "Unable to load your dashboard. Make sure the backend is running on port 3000, then refresh this page.";
-    dashboardAlert.className = "alert alert-danger";
-    console.error(error);
-  }
+    showSection("overview");
 }
-
-document.querySelectorAll(".nav-link[data-section]").forEach(button => {
-  button.addEventListener("click", () => showSection(button.dataset.section));
-});
 
 loadDashboard();

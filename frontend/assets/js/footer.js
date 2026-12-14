@@ -1,4 +1,8 @@
-<footer class="bg-dark text-white-50 pt-5 pb-3">
+
+class MyFooter extends HTMLElement {
+    connectedCallback() {
+        this.innerHTML = `
+           <footer class="bg-dark text-white-50 pt-5 pb-3">
   <div class="container ">
     <div class="row justify-content-between">
   <div class="col-md-5">
@@ -28,3 +32,9 @@
     </div>
   </div>
 </footer>
+
+        `;
+    }
+}
+
+customElements.define("my-footer", MyFooter);

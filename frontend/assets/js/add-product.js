@@ -1,54 +1,38 @@
-const API_URL = "http://localhost:3000";
-const productForm = document.getElementById("product-form");
+const productForm = document.getElementById("add-product-form");
 const formAlert = document.getElementById("form-alert");
-const submitButton = document.getElementById("submit-product");
-const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-const sellerIdInput = productForm.elements.sellerId;
 
-if (currentUser && currentUser.role === "user" && currentUser.id) {
-  sellerIdInput.value = currentUser.id;
-} else {
-  window.location.replace("login.html");
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+if (!currentUser || currentUser.role !== "user") {
+    window.location.href = "login.html";
 }
 
-productForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!sellerIdInput.value) return;
-  formAlert.className = "alert d-none";
-  submitButton.disabled = true;
-
-  const formData = new FormData(productForm);
-  const product = {
-    id: crypto.randomUUID(),
-    title: formData.get("title").trim(),
-    description: formData.get("description").trim(),
-    category: formData.get("category"),
-    image: formData.get("image").trim(),
-    sellerId: Number(formData.get("sellerId")),
-    price: Number(formData.get("price")),
-    stock: Number(formData.get("stock")),
-    isApproved: false
-  };
-
-  try {
-    const response = await fetch(`${API_URL}/products`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(product)
+productForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const response = await fetch("http://localhost:3000/products", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id: crypto.randomUUID(),
+            title: document.getElementById("product-title").value.trim(),
+            description: document.getElementById("product-description").value.trim(),
+            category: document.getElementById("product-category").value,
+            image: document.getElementById("product-image").value.trim(),
+            sellerId: currentUser.id,
+            price: Number(document.getElementById("product-price").value),
+            stock: Number(document.getElementById("product-stock").value),
+            isApproved: false
+        })
     });
 
-    if (!response.ok) {
-      throw new Error("The product could not be saved. Please try again.");
+    if (response.ok) {
+        formAlert.textContent = "Product added and sent for admin approval.";
+        formAlert.className = "alert alert-success";
+        productForm.reset();
+    } else {
+        formAlert.textContent = "Failed to add product.";
+        formAlert.className = "alert alert-danger";
     }
-
-    formAlert.textContent = "Product added and sent for admin approval.";
-    formAlert.className = "alert alert-success";
-    productForm.reset();
-  } catch (error) {
-    formAlert.textContent = error.message || "Unable to add product. Make sure the backend is running.";
-    formAlert.className = "alert alert-danger";
-    console.error(error);
-  } finally {
-    submitButton.disabled = false;
-  }
 });

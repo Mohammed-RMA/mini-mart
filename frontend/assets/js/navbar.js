@@ -1,4 +1,8 @@
-<nav class="navbar navbar-expand-md border-bottom bg-white">
+
+class MyNavbar extends HTMLElement {
+    connectedCallback() {
+        this.innerHTML = `
+           <nav class="navbar navbar-expand-md border-bottom bg-white">
   <div class="container">
     <a href="../index.html" class="navbar-brand fw-bold">
       <span class="site-brand-icon ">
@@ -30,3 +34,8 @@
     </div>
   </div>
 </nav>
+        `;
+    }
+}
+
+customElements.define("my-navbar", MyNavbar);

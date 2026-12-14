@@ -2,263 +2,160 @@ const API_URL = "http://localhost:3000";
 const usersTable = document.getElementById("users-table");
 const productsTable = document.getElementById("products-table");
 const ordersTable = document.getElementById("orders-table");
-const adminAlert = document.getElementById("admin-alert");
-const loadingState = document.getElementById("loading-state");
 const dashboardContent = document.getElementById("dashboard-content");
+const adminAlert = document.getElementById("admin-alert");
 
 let users = [];
 let products = [];
 let orders = [];
 
-function setAlert(message, type) {
-  adminAlert.textContent = message;
-  adminAlert.className = `alert alert-${type}`;
+function addCell(row, value) {
+    const cell = row.insertCell();
+    cell.textContent = value ?? "—";
+    return cell;
 }
 
-function hideAlert() {
-  adminAlert.className = "alert d-none";
-  adminAlert.textContent = "";
+// switching 
+function showSection(section) {
+    document.getElementById("overview-section").classList.add("d-none");
+    document.getElementById("users-section").classList.add("d-none");
+    document.getElementById("products-section").classList.add("d-none");
+    document.getElementById("orders-section").classList.add("d-none");
+    document.getElementById(section + "-section").classList.remove("d-none");
 }
 
-function makeCell(text, className) {
-  const cell = document.createElement("td");
-  cell.textContent = text == null || text === "" ? "—" : String(text);
-  if (className) cell.className = className;
-  return cell;
-}
-
-function makeStatus(value, activeValue, inactiveValue) {
-  const badge = document.createElement("span");
-  const status = String(value || "unknown");
-  badge.className = "status-badge";
-  if (status.toLowerCase() === activeValue.toLowerCase()) {
-    badge.classList.add(`status-${activeValue.toLowerCase()}`);
-  } else if (status.toLowerCase() === inactiveValue.toLowerCase()) {
-    badge.classList.add(`status-${inactiveValue.toLowerCase()}`);
-  } else {
-    badge.classList.add("status-other");
-  }
-  badge.textContent = status;
-  return badge;
-}
-
-function makeEmptyRow(table, columnCount, message) {
-  table.replaceChildren();
-  const row = table.insertRow();
-  const cell = row.insertCell();
-  cell.colSpan = columnCount;
-  cell.className = "empty-row";
-  cell.textContent = message;
-}
-
+// users
 function renderUsers() {
-  const query = document.getElementById("user-search").value.trim().toLowerCase();
-  const visibleUsers = users.filter(user =>
-    `${user.name || ""} ${user.email || ""}`.toLowerCase().includes(query)
-  );
-  const activeUsers = users.filter(user => user.isActive).length;
+    const activeUsers = users.filter(user => user.isActive).length;
 
-  document.getElementById("user-total").textContent = users.length;
-  document.getElementById("user-active").textContent = activeUsers;
-  document.getElementById("user-inactive").textContent = users.length - activeUsers;
-  document.getElementById("overview-users").textContent = users.length;
-  document.getElementById("overview-inactive").textContent = users.length - activeUsers;
+    document.getElementById("user-total").textContent = users.length;
+    document.getElementById("user-active").textContent = activeUsers;
+    document.getElementById("user-inactive").textContent = users.length - activeUsers;
 
-  if (!visibleUsers.length) {
-    makeEmptyRow(usersTable, 5, query ? "No users match your search." : "No users found.");
-    return;
-  }
+    document.getElementById("overview-users").textContent = users.length;
+    document.getElementById("overview-inactive").textContent = users.length - activeUsers;
 
-  usersTable.replaceChildren();
-  visibleUsers.forEach(user => {
-    const row = usersTable.insertRow();
-    const nameCell = makeCell(user.name || "Unnamed user");
-    nameCell.classList.add("fw-semibold");
-    row.append(nameCell, makeCell(user.email), makeCell(user.role));
+    usersTable.innerHTML = "";
 
-    const statusCell = row.insertCell();
-    statusCell.append(makeStatus(user.isActive ? "Active" : "Inactive", "active", "inactive"));
-    const actionCell = row.insertCell();
-    actionCell.className = "text-end";
+    users.forEach(user => {
+        const row = usersTable.insertRow();
 
-    if (user.role === "admin") {
-      const protectedLabel = document.createElement("span");
-      protectedLabel.className = "small text-secondary";
-      protectedLabel.textContent = "Admin account";
-      actionCell.append(protectedLabel);
-      return;
-    }
+        addCell(row, user.name);
+        addCell(row, user.email);
+        addCell(row, user.role);
+        addCell(row, user.isActive ? "Active" : "Inactive");
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `btn btn-sm ${user.isActive ? "btn-outline-danger" : "btn-outline-success"}`;
-    button.dataset.action = "toggle-user";
-    button.dataset.id = user.id;
-    button.textContent = user.isActive ? "Deactivate" : "Activate";
-    actionCell.append(button);
-  });
-}
+        const actionCell = row.insertCell();
 
-function renderProducts() {
-  const query = document.getElementById("product-search").value.trim().toLowerCase();
-  const visibleProducts = products.filter(product =>
-    `${product.title || ""} ${product.category || ""}`.toLowerCase().includes(query)
-  );
-  const approvedProducts = products.filter(product => product.isApproved).length;
+        if (user.role === "admin") {
+            actionCell.textContent = "Admin account";
+            return;
+        }
 
-  document.getElementById("product-total").textContent = products.length;
-  document.getElementById("product-approved").textContent = approvedProducts;
-  document.getElementById("product-pending").textContent = products.length - approvedProducts;
-  document.getElementById("overview-products").textContent = approvedProducts;
+        const button = document.createElement("button");
 
-  if (!visibleProducts.length) {
-    makeEmptyRow(productsTable, 6, query ? "No products match your search." : "No products found.");
-    return;
-  }
+        button.className = `btn btn-sm ${user.isActive ? "btn-danger" : "btn-success"}`;
+        button.textContent = user.isActive ? "Deactivate" : "Activate";
 
-  productsTable.replaceChildren();
-  visibleProducts.forEach(product => {
-    const row = productsTable.insertRow();
-    const titleCell = makeCell(product.title || "Untitled product");
-    titleCell.classList.add("fw-semibold");
-    row.append(titleCell, makeCell(product.category));
-    row.append(makeCell(Number.isFinite(Number(product.price)) ? `$${Number(product.price).toFixed(2)}` : "—"));
-    row.append(makeCell(product.stock));
+        button.onclick = () => {
+             updateField("users", user.id, "isActive", !user.isActive);
+        };
 
-    const statusCell = row.insertCell();
-    statusCell.append(makeStatus(product.isApproved ? "Approved" : "Pending", "approved", "pending"));
-    const actionCell = row.insertCell();
-    actionCell.className = "text-end";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `btn btn-sm ${product.isApproved ? "btn-outline-danger" : "btn-outline-success"}`;
-    button.dataset.action = "toggle-product";
-    button.dataset.id = product.id;
-    button.textContent = product.isApproved ? "Unapprove" : "Approve";
-    actionCell.append(button);
-  });
-}
-
-function getOrderItems(order) {
-  const items = Array.isArray(order.items) ? order.items : Array.isArray(order.products) ? order.products : [];
-  return items.map(item => {
-    if (typeof item === "string" || typeof item === "number") return String(item);
-    return item.title || item.name || item.productName || item.productId || "Item";
-  }).join(", ") || "—";
-}
-
-function renderOrders() {
-  document.getElementById("overview-orders").textContent = orders.length;
-  document.getElementById("order-count").textContent = `${orders.length} order${orders.length === 1 ? "" : "s"}`;
-
-  if (!orders.length) {
-    makeEmptyRow(ordersTable, 6, "No orders have been placed yet.");
-    return;
-  }
-
-  ordersTable.replaceChildren();
-  orders.forEach(order => {
-    const customer = users.find(user => String(user.id) === String(order.userId || order.customerId));
-    const row = ordersTable.insertRow();
-    row.append(makeCell(`#${order.id}`));
-    row.append(makeCell(customer ? customer.name : order.customerName || order.userName || order.userId));
-    row.append(makeCell(getOrderItems(order)));
-
-    const total = order.total ?? order.totalPrice ?? order.amount;
-    row.append(makeCell(Number.isFinite(Number(total)) && total !== "" ? `$${Number(total).toFixed(2)}` : total));
-
-    const statusCell = row.insertCell();
-    statusCell.append(makeStatus(order.status || "Unknown", "completed", "cancelled"));
-    row.append(makeCell(order.createdAt || order.orderDate || order.date));
-  });
-}
-
-function renderAll() {
-  renderUsers();
-  renderProducts();
-  renderOrders();
-}
-
-async function loadDashboard() {
-  hideAlert();
-  try {
-    const [usersResponse, productsResponse, ordersResponse] = await Promise.all([
-      fetch(`${API_URL}/users`),
-      fetch(`${API_URL}/products`),
-      fetch(`${API_URL}/orders`)
-    ]);
-
-    if (!usersResponse.ok || !productsResponse.ok || !ordersResponse.ok) {
-      throw new Error("The server could not load dashboard data.");
-    }
-
-    [users, products, orders] = await Promise.all([
-      usersResponse.json(),
-      productsResponse.json(),
-      ordersResponse.json()
-    ]);
-
-    renderAll();
-    loadingState.classList.add("d-none");
-    dashboardContent.classList.remove("d-none");
-  } catch (error) {
-    loadingState.classList.add("d-none");
-    setAlert("Unable to load dashboard data. Make sure the backend is running on port 3000, then refresh this page.", "danger");
-    console.error(error);
-  }
-}
-
-async function updateRecord(resource, id, field, value, button) {
-  button.disabled = true;
-  hideAlert();
-  try {
-    const response = await fetch(`${API_URL}/${resource}/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ [field]: value })
+        actionCell.append(button);
     });
+}
+// products
+function renderProducts() {
+    const approvedProducts = products.filter(product => product.isApproved).length;
 
-    if (!response.ok) {
-      throw new Error(`Failed to update ${resource.slice(0, -1)}.`);
-    }
+    document.getElementById("product-total").textContent = products.length;
+    document.getElementById("product-approved").textContent = approvedProducts;
+    document.getElementById("product-pending").textContent = products.length - approvedProducts;
 
-    const records = resource === "users" ? users : products;
-    const record = records.find(item => String(item.id) === String(id));
-    if (!record) throw new Error("The updated record could not be found.");
-    record[field] = value;
-    renderAll();
-    setAlert("Changes saved successfully.", "success");
-  } catch (error) {
-    button.disabled = false;
-    setAlert(error.message || "Unable to save changes. Please try again.", "danger");
-    console.error(error);
-  }
+    document.getElementById("overview-products").textContent = approvedProducts;
+
+    productsTable.innerHTML = "";
+
+    products.forEach(product => {
+        const row = productsTable.insertRow();
+
+        addCell(row, product.title);
+        addCell(row, product.category);
+        addCell(row, `$${Number(product.price).toFixed(2)}`);
+        addCell(row, product.stock);
+        addCell(row, product.isApproved ? "Approved" : "Pending");
+
+        const actionCell = row.insertCell();
+        const button = document.createElement("button");
+
+        button.className = `btn btn-sm ${product.isApproved ? "btn-danger" : "btn-success"}`;
+        button.textContent = product.isApproved ? "Unapprove" : "Approve";
+
+        button.onclick = () => {
+            updateField("products", product.id, "isApproved", !product.isApproved);
+        };
+
+        actionCell.append(button);
+    });
 }
 
-document.querySelectorAll(".nav-link[data-section]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-link[data-section]").forEach(link => link.classList.remove("active"));
-    button.classList.add("active");
-    document.querySelectorAll(".admin-section").forEach(section => section.classList.add("d-none"));
-    document.getElementById(`${button.dataset.section}-section`).classList.remove("d-none");
-    hideAlert();
-  });
-});
+// orders
+function renderOrders() {
+    document.getElementById("overview-orders").textContent = orders.length;
+    document.getElementById("order-count").textContent = orders.length + " orders";
 
-document.getElementById("user-search").addEventListener("input", renderUsers);
-document.getElementById("product-search").addEventListener("input", renderProducts);
+    ordersTable.innerHTML = "";
 
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-action]");
-  if (!button) return;
+    orders.forEach(order => {
+        const row = ordersTable.insertRow();
 
-  if (button.dataset.action === "toggle-user") {
-    const user = users.find(item => String(item.id) === String(button.dataset.id));
-    if (user) updateRecord("users", user.id, "isActive", !user.isActive, button);
-  } else if (button.dataset.action === "toggle-product") {
-    const product = products.find(item => String(item.id) === String(button.dataset.id));
-    if (product) updateRecord("products", product.id, "isApproved", !product.isApproved, button);
-  }
-});
+        const customer = users.find(user => user.id == order.userId);
+        addCell(row, `#${order.id}`);
+        addCell(row, customer.name);
+        addCell(row, order.quantity);
+        addCell(row, `$${Number(order.totalAmount).toFixed(2)}`);
+    });
+}
+
+// update users and products
+async function updateField(type, id, field, value) {
+     await fetch(`${API_URL}/${type}/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ [field]: value })
+    });
+    
+    const records = type === "users" ? users : products;
+    const record = records.find(item => item.id == id);
+
+    record[field] = value;
+
+    if (type === "users") {
+        renderUsers();
+    } else {
+        renderProducts();
+    }
+}
+
+//load  dashboard
+async function loadDashboard() {
+    const usersResponse = await fetch(`${API_URL}/users`);
+    const productsResponse = await fetch(`${API_URL}/products`);
+    const ordersResponse = await fetch(`${API_URL}/orders`);
+
+    users = await usersResponse.json();
+    products = await productsResponse.json();
+    orders = await ordersResponse.json();
+
+    renderUsers();
+    renderProducts();
+    renderOrders();
+
+    dashboardContent.classList.remove("d-none");
+
+    showSection("overview");
+}
 
 loadDashboard();
