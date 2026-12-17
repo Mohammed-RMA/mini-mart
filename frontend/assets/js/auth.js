@@ -87,11 +87,7 @@ if (loginForm) {
             localStorage.setItem("accessToken", data.accessToken);
             localStorage.setItem("currentUser", JSON.stringify(data.user));
 
-            if (data.user.role === "admin") {
-                window.location.href = "./admin-dashboard.html";
-            } else {
-                window.location.href = "./user-dashboard.html";
-            }
+            window.location.href = "../index.html";
 
         } else {
             alertBox.textContent = "login failed ";

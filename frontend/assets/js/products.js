@@ -36,7 +36,7 @@ function displayProducts() {
             <div class="col-3">
                 <div class="card h-100 p-2">
 
-                    <img src="../assets/images/p1.jpg">
+                    <img src="${product.image}"  class="card-img-top"  style="height: 200px; object-fit: cover;">
 
                     <div class="card-body p-2 d-flex flex-column">
 
@@ -54,7 +54,7 @@ function displayProducts() {
 
                             <strong>$${Number(product.price).toFixed(2)}</strong>
 
-                            <button class="btn btn-sm btn-outline-primary"
+                            <button class="btn btn-sm btn-primary"
                                     onclick="viewProduct('${product.id}')">
                                     View Details
                             </button>

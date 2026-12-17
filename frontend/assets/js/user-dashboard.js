@@ -27,10 +27,49 @@ function renderProducts(products) {
         addCell(row, product.category);
         addCell(row, `$${Number(product.price).toFixed(2)}`);
         addCell(row, product.stock);
-        addCell(row, product.isApproved ? "Approved" : "Pending");
+        addCell(row, "").innerHTML = product.isApproved ? '<span class="badge bg-success">Approved</span>' : '<span class="badge bg-warning text-dark">Pending</span>';
+        const editButton = document.createElement("button");
+        editButton.className = "btn btn-sm btn-outline-primary  w-50";
+        editButton.textContent = "Edit";
+        editButton.onclick = () => editProduct(product, products);
+        row.insertCell().append(editButton);
     });
 }
+// edit 
+const editForm = document.getElementById("edit-form");
+const editModal = new bootstrap.Modal(document.getElementById("edit-modal"));
+function editProduct(product, products) {
+    document.getElementById("edit-title").value = product.title;
+    document.getElementById("edit-category").value = product.category;
+    document.getElementById("edit-price").value = product.price;
+    document.getElementById("edit-stock").value = product.stock;
+    editModal.show();
+    editForm.onsubmit = async function(event) {
+        event.preventDefault();
 
+        const updatedProduct = {
+            title: document.getElementById("edit-title").value,
+            category: document.getElementById("edit-category").value,
+            price: Number(document.getElementById("edit-price").value),
+            stock: Number(document.getElementById("edit-stock").value)
+        };
+
+        await fetch(`${API_URL}/products/${product.id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedProduct)
+        });
+        product.title = updatedProduct.title;
+        product.category = updatedProduct.category;
+        product.price = updatedProduct.price;
+        product.stock = updatedProduct.stock;
+
+        renderProducts(products);
+        editModal.hide();
+    };
+}
 //  orders
 function renderOrders(orders) {
     document.getElementById("order-count").textContent = orders.length;
@@ -46,7 +85,7 @@ function renderOrders(orders) {
     });
 }
 
-// switching
+// switch
 function showSection(section) {
     document.getElementById("overview-section").classList.add("d-none");
     document.getElementById("products-section").classList.add("d-none");

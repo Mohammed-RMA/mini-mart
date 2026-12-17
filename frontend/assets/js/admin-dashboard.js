@@ -54,8 +54,8 @@ function renderUsers() {
 
         const button = document.createElement("button");
 
-        button.className = `btn btn-sm ${user.isActive ? "btn-danger" : "btn-success"}`;
-        button.textContent = user.isActive ? "Deactivate" : "Activate";
+        button.className = `btn btn-sm w-50 ${user.isActive ? "btn-danger" : "btn-success"}`;
+        button.textContent = user.isActive ? "Ban" : "Activate";
 
         button.onclick = () => {
              updateField("users", user.id, "isActive", !user.isActive);
@@ -88,15 +88,34 @@ function renderProducts() {
         const actionCell = row.insertCell();
         const button = document.createElement("button");
 
-        button.className = `btn btn-sm ${product.isApproved ? "btn-danger" : "btn-success"}`;
+        button.className = `btn btn-sm ${product.isApproved ? "btn-outline-danger" : "btn-success"}`;
+           button.style.width = "100px"; 
         button.textContent = product.isApproved ? "Unapprove" : "Approve";
+
 
         button.onclick = () => {
             updateField("products", product.id, "isApproved", !product.isApproved);
         };
 
         actionCell.append(button);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "btn btn-sm btn-danger ms-2";
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => deleteProduct(product);
+        actionCell.append(deleteButton);
     });
+}
+async function deleteProduct(product) {
+ 
+  if (confirm("Are you sure you want to delete this product?")) {
+            const response = await fetch(`${API_URL}/products/${product.id}`, {
+            method: "DELETE"
+        });
+  }
+
+        products = products.filter(item => item.id !== product.id);
+        renderProducts();
 }
 
 // orders
