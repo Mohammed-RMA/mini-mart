@@ -103,8 +103,7 @@ function changeQuantity(value) {
 }
 async function addToCart() {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-    if (!currentUser || currentUser.role !== "user") {
+    if (!currentUser || currentUser.role !== "user" ||!currentUser.isActive) {
         alertBox.textContent = "only registered users can add products to cart";
         alertBox.className = "alert alert-danger";
         return;
@@ -113,7 +112,11 @@ async function addToCart() {
     const quantity = Number(document.getElementById("quantity").value);
     const response = await fetch(`${API_URL}/products/${productId}`);
     const product = await response.json();
-
+   if (String(currentUser.id) === String(product.sellerId)) {
+        alertBox.textContent = "You cannot buy your own product";
+        alertBox.className = "alert alert-danger";
+        return;
+    }
     if ( quantity <= 0 || quantity > product.stock) {
         alertBox.textContent = "please enter a valid quantity";
         alertBox.className = "alert alert-danger";
@@ -121,7 +124,7 @@ async function addToCart() {
     }
 
     const cartId = `cart_${currentUser.id}`;
-    let cart = JSON.parse(localStorage.getItem(cartId));
+    let cart = JSON.parse(localStorage.getItem(cartId))|| [];
 
     const item = cart.find(cartItem => String(cartItem.productId) === String(product.id));
     const existingQuantity = item ? Number(item.quantity) : 0;

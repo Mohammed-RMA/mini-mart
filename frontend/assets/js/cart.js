@@ -44,10 +44,10 @@ function displayCart() {
     let rowsHtml = "";
 
     cart.forEach(item => {
-        const product = products.find(p => p.id === item.productId);
+        const product = products.find(p => String(p.id) === String(item.productId));
         if (!product) return;
 
-        const itemTotal = product.price * item.quantity;
+        const itemTotal = Number(product.price) * Number(item.quantity);
         totalPrice += itemTotal;
 
         rowsHtml += `
@@ -109,7 +109,7 @@ function displayCart() {
                     <h3 class="text-primary fw-bold mb-0">$${totalPrice.toFixed(2)}</h3>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="products.html" class="btn btn-outline-primary">
+                    <a href="../pages/products.html" class="btn btn-outline-primary">
                         <i class="fa-solid fa-arrow-left me-2"></i>
                         Continue Shopping
                     </a>
@@ -124,16 +124,17 @@ function displayCart() {
 }
 
 function changeCartQuantity(productId, value) {
-    const item = cart.find(item => item.productId === productId);
-    const product = products.find(p => p.id === productId);
-    if (item.quantity + value < 1) return;
-    if (item.quantity + value > product.stock) {
+    const item = cart.find(item => String(item.productId) === String(productId));
+    const product = products.find(p => String(p.id) === String(productId));
+    if (!item || !product) return;
+    if (Number(item.quantity) + value < 1) return;
+    if (Number(item.quantity) + value > Number(product.stock)) {
         alertBox.textContent = "Not enough stock";
         alertBox.className = "alert alert-danger";
         return;
     }
 
-    item.quantity += value;
+    item.quantity = Number(item.quantity) + value;
 
     localStorage.setItem(`cart_${currentUser.id}`, JSON.stringify(cart));
     alertBox.className = "alert d-none";
@@ -141,7 +142,7 @@ function changeCartQuantity(productId, value) {
 }
 
 function removeItem(productId) {
-    cart = cart.filter(item => item.productId !== productId);
+    cart = cart.filter(item => String(item.productId) !== String(productId));
 
     localStorage.setItem(`cart_${currentUser.id}`, JSON.stringify(cart));
     alertBox.className = "alert d-none";
@@ -156,23 +157,24 @@ async function buyNow() {
     for (let item of cart) {
         const response = await fetch(`${API_URL}/products/${item.productId}`);
         const product = await response.json();
+        const quantity = Number(item.quantity);
 
-        if (item.quantity <= 0 || isNaN(item.quantity)) {
-            alertBox.textContent = "please enter a valid quantity";
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+            alertBox.textContent = "Please enter a valid quantity";
             alertBox.className = "alert alert-danger";
             return;
         }
 
-        if (item.quantity > product.stock) {
-            alertBox.textContent = `not enough stock `;
+        if (quantity > Number(product.stock)) {
+            alertBox.textContent = "Not enough stock";
             alertBox.className = "alert alert-danger";
             return;
         }
 
-        items.push({ product, quantity: item.quantity });
+        items.push({ product, quantity });
     }
 
-    await fetch(`${API_URL}/orders`, {
+    const response = await fetch(`${API_URL}/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -182,23 +184,25 @@ async function buyNow() {
                 quantity: item.quantity
             })),
             quantity: items.reduce((total, item) => total + item.quantity, 0),
-            totalAmount: items.reduce((total, item) => total + item.product.price * item.quantity, 0)
+            totalAmount: items.reduce((total, item) =>
+                total + Number(item.product.price) * item.quantity, 0)
         })
     });
 
     for (let item of items) {
-        await fetch(`${API_URL}/products/${item.product.id}`, {
+        const stockResponse = await fetch(`${API_URL}/products/${item.product.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                stock: item.product.stock - item.quantity
+                stock: Number(item.product.stock) - item.quantity
             })
         });
     }
 
     cart = [];
     localStorage.setItem(`cart_${currentUser.id}`, JSON.stringify(cart));
-    alertBox.textContent = "order bought successfully!";
+
+    alertBox.textContent = "Order bought successfully!";
     alertBox.className = "alert alert-success";
 
     displayCart();

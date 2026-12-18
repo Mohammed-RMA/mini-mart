@@ -1,0 +1,319 @@
+:root {
+    /* Main colors */
+    --bs-primary: #718875;
+    --bs-primary-rgb: 113, 136, 117;
+
+    --bs-secondary: #D8CDBB;
+    --bs-secondary-rgb: 216, 205, 187;
+
+    --bs-success: #718875;
+    --bs-success-rgb: 113, 136, 117;
+
+    /* Warning - Terracotta */
+    --bs-warning: #C47C5A;
+    --bs-warning-rgb: 196, 124, 90;
+
+    --bs-danger: #B98270;
+    --bs-danger-rgb: 185, 130, 112;
+
+    --bs-info: #A3B18A;
+    --bs-info-rgb: 163, 177, 138;
+
+    /* Background and text */
+    --bs-body-bg: #F7F6F0;
+    --bs-body-color: #343D35;
+
+    --bs-light: #F7F6F0;
+    --bs-light-rgb: 247, 246, 240;
+
+    --bs-dark: #343D35;
+    --bs-dark-rgb: 52, 61, 53;
+
+    /* Borders */
+    --bs-border-color: #E3DFD4;
+
+    /* Links */
+    --bs-link-color: #718875;
+    --bs-link-hover-color: #526B57;
+
+    /* Focus */
+    --bs-focus-ring-color: rgba(113, 136, 117, 0.25);
+}
+
+body {
+    background-color: #FFFEFA;
+    color: #343D35;
+}
+/* Primary buttons */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #718875;
+    --bs-btn-border-color: #718875;
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #5D745F;
+    --bs-btn-hover-border-color: #5D745F;
+
+    --bs-btn-active-bg: #526B57;
+    --bs-btn-active-border-color: #526B57;
+
+    --bs-btn-disabled-bg: #718875;
+    --bs-btn-disabled-border-color: #718875;
+}
+
+/* Outline primary buttons */
+.btn-outline-primary {
+    --bs-btn-color: #718875;
+    --bs-btn-border-color: #718875;
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #718875;
+    --bs-btn-hover-border-color: #718875;
+
+    --bs-btn-active-bg: #526B57;
+    --bs-btn-active-border-color: #526B57;
+}
+
+/* Secondary buttons */
+.btn-secondary {
+    --bs-btn-color: #343D35;
+    --bs-btn-bg: #D8CDBB;
+    --bs-btn-border-color: #D8CDBB;
+
+    --bs-btn-hover-bg: #C8BAA4;
+    --bs-btn-hover-border-color: #C8BAA4;
+}
+
+/* Outline secondary */
+.btn-outline-secondary {
+    --bs-btn-color: #718875;
+    --bs-btn-border-color: #D8CDBB;
+
+    --bs-btn-hover-color: #343D35;
+    --bs-btn-hover-bg: #D8CDBB;
+    --bs-btn-hover-border-color: #D8CDBB;
+}
+
+/* Success */
+.btn-success {
+    --bs-btn-bg: #718875;
+    --bs-btn-border-color: #718875;
+    --bs-btn-hover-bg: #5D745F;
+    --bs-btn-hover-border-color: #5D745F;
+}
+
+/* Warning - Terracotta */
+.btn-warning {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #C47C5A;
+    --bs-btn-border-color: #C47C5A;
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #A96547;
+    --bs-btn-hover-border-color: #A96547;
+
+    --bs-btn-active-bg: #96583D;
+    --bs-btn-active-border-color: #96583D;
+
+    --bs-btn-disabled-bg: #C47C5A;
+    --bs-btn-disabled-border-color: #C47C5A;
+}
+
+/* Danger */
+.btn-danger {
+    --bs-btn-bg: #B98270;
+    --bs-btn-border-color: #B98270;
+    --bs-btn-hover-bg: #A66E5D;
+    --bs-btn-hover-border-color: #A66E5D;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #B98270;
+    --bs-btn-border-color: #B98270;
+    --bs-btn-hover-bg: #B98270;
+    --bs-btn-hover-border-color: #B98270;
+}
+
+/* Badges */
+.badge.bg-primary {
+    background-color: #718875 !important;
+    color: #fff !important;
+}
+
+.badge.bg-success {
+    background-color: #718875 !important;
+    color: #fff !important;
+}
+
+.badge.bg-warning {
+    background-color: #C47C5A !important;
+    color: #fff !important;
+}
+
+/* Text colors */
+.text-primary {
+    color: #718875 !important;
+}
+
+.text-secondary {
+    color: #8A8D80 !important;
+}
+
+.text-success {
+    color: #718875 !important;
+}
+
+.text-warning {
+    color: #A96547 !important;
+}
+
+.text-danger {
+    color: #B98270 !important;
+}
+
+.text-dark {
+    color: #343D35 !important;
+}
+
+/* Background colors */
+.bg-primary {
+    background-color: #718875 !important;
+}
+
+.bg-success {
+    background-color: #718875 !important;
+}
+
+.bg-warning {
+    background-color: #C47C5A !important;
+}
+
+.bg-light {
+    background-color: #F7F6F0 !important;
+}
+
+.bg-dark {
+    background-color: #343D35 !important;
+}
+.bg-primary-subtle {
+    background-color: #E8EEE7 !important;
+}
+/* Alerts */
+.alert-success {
+    --bs-alert-bg: #E8EEE7;
+    --bs-alert-color: #526B57;
+    --bs-alert-border-color: #CAD8CA;
+}
+
+.alert-danger {
+    --bs-alert-bg: #F5EAE6;
+    --bs-alert-color: #965E4F;
+    --bs-alert-border-color: #E5C9BF;
+}
+
+/* Cards */
+.card {
+    background-color: #FFFEFA;
+    border-color: #E3DFD4;
+}
+
+/* Tables */
+.table {
+    --bs-table-color: #343D35;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #E3DFD4;
+}
+
+.table-light {
+    --bs-table-bg: #EEEDE5;
+    --bs-table-color: #343D35;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #FFFEFA;
+}
+
+.navbar .nav-link {
+    color: #526B57;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #718875;
+}
+
+/* Pagination */
+.page-link {
+    color: #718875;
+}
+
+.page-link:hover {
+    color: #526B57;
+    background-color: #E8EEE7;
+}
+
+.page-item.active .page-link {
+    background-color: #718875;
+    border-color: #718875;
+}
+
+/* Input and Select */
+.form-control,
+.form-select {
+    background-color: #FFFEFA;
+    border: 1px solid #E3DFD4;
+    color: #343D35;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #718875;
+    box-shadow: 0 0 0 0.25rem rgba(113, 136, 117, 0.2);
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: #A3A394;
+    opacity: 1;
+}
+
+/* Select dropdown */
+.form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23718875' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* Input Groups */
+.input-group-text {
+    background-color: #F7F6F0;
+    border-color: #E3DFD4;
+    color: #526B57;
+}
+
+/* Disabled Inputs */
+.form-control:disabled,
+.form-select:disabled {
+    background-color: #EEEDE5;
+    color: #8A8D80;
+}
+
+/* Fix input background colors */
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus,
+.form-control:active,
+.form-select:active {
+    background-color: #FFFEFA !important;
+    color: #343D35 !important;
+}
+
+/* Fix Chrome autofill blue background */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
+.form-select:-webkit-autofill {
+    -webkit-text-fill-color: #343D35 !important;
+    -webkit-box-shadow: 0 0 0 1000px #FFFEFA inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}

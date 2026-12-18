@@ -63,8 +63,8 @@ Use these seeded accounts on the login page:
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Administrator | `admin@gmail.com` | `User@123` |
-| Customer / Seller | `ahmed@gmail.com` | `User@123` |
+| Administrator | `admin@gmail.com` | `Admin@123` |
+| Customer / Seller | `user@gmail.com` | `User@123` |
 
 You can also register a new account to test the customer and seller experience. New product listings require administrator approval before appearing in the catalogue.
 

@@ -5,9 +5,9 @@ class MyNavbar extends HTMLElement {
                 <div class="container">
                     <a href="../index.html" class="navbar-brand fw-bold">
                         <span class="site-brand-icon">
-                            <i class="fa-solid fa-store" style="color: #0B5ED7;"></i>
+                            <i class="fa-solid fa-store" style="color: #C47C5A;"></i>
                         </span>
-                        Mini<span class="text-primary">Mart</span>
+                        Mini<span class="text-warning">Mart</span>
                     </a>
 
                     <button class="navbar-toggler" type="button"
