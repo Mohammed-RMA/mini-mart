@@ -31,22 +31,65 @@ class MyNavbar extends HTMLElement {
                         </ul>
 
                         <div class="navbar-nav align-items-center gap-2">
-                            <a href="../pages/login.html" class="nav-link" id="login-btn">Login</a>
+
+                            <!-- cartbtn -->
+                         <a href="#" class="nav-link d-none" id="cartBtn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#cartModal">
+                                <i class="fa-solid fa-cart-shopping fa-xl"></i>
+                        </a>
+
+                            <a href="../pages/login.html" class="nav-link" id="login-btn">
+                                Login
+                            </a>
 
                             <a href="../pages/register.html" class="btn btn-primary btn-sm" id="register-btn">
                                 Register
                             </a>
 
-                            <span id="user-name" class="fw-bold"></span>
+                            <div class="dropdown d-none" id="profile-dropdown">
 
-                            <button class="btn btn-outline-danger btn-sm d-none" id="logout-btn">
-                                Logout
-                            </button>
+                                <a class="nav-link" data-bs-toggle="dropdown">
+                                    <i class="fa-solid fa-circle-user fa-xl"></i>
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><span class="dropdown-item-text fw-bold" id="user-name"></span></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <button class="dropdown-item text-danger" id="logout-btn">
+                                         <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                            Logout
+                                        </button>
+                                    </li>
+                                </ul>
+
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </nav>
-        `;
+      <div class="modal fade" id="cartModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fa-solid fa-cart-shopping me-2"></i>
+                    MiniMart Cart
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="cart-alert" class="alert d-none"></div>
+                <div id="cart-items"></div>
+            </div>
+
+        </div>
+    </div>
+</div> `;
 
         this.updateNav();
 
@@ -54,41 +97,57 @@ class MyNavbar extends HTMLElement {
             localStorage.removeItem("currentUser");
             localStorage.removeItem("productId");
             localStorage.removeItem("accessToken");
+
             window.location.href = "../index.html";
         });
     }
 
     updateNav() {
-        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-        const login = this.querySelector("#login-btn");
-        const register = this.querySelector("#register-btn");
-        const logout = this.querySelector("#logout-btn");
-        const userName = this.querySelector("#user-name");
-        const dashboard = this.querySelector("#dashboard-link");
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-        if (currentUser) {
-            login.classList.add("d-none");
-            register.classList.add("d-none");
+    const login = this.querySelector("#login-btn");
+    const register = this.querySelector("#register-btn");
+    const logout = this.querySelector("#logout-btn");
+    const userName = this.querySelector("#user-name");
+    const dashboard = this.querySelector("#dashboard-link");
+    const cartButton = this.querySelector("#cartBtn");
+    const profile = this.querySelector("#profile-dropdown");
+  
 
-            userName.textContent = currentUser.name;
-            logout.classList.remove("d-none");
+    if (currentUser) {
+        login.classList.add("d-none");
+        register.classList.add("d-none");
 
-            dashboard.classList.remove("d-none");
+        profile.classList.remove("d-none");
 
-            if (currentUser.role === "admin") {
-                dashboard.href = "../pages/admin-dashboard.html";
-            } else {
-                dashboard.href = "../pages/user-dashboard.html";
-            }
+        userName.textContent = currentUser.name;
+
+        dashboard.classList.remove("d-none");
+
+        if (currentUser.role === "admin") {
+            dashboard.href = "../pages/admin-dashboard.html";
+            cartButton.classList.add("d-none");
 
         } else {
-            login.classList.remove("d-none");
-            register.classList.remove("d-none");
-            userName.textContent = "";
-            logout.classList.add("d-none");
-            dashboard.classList.add("d-none");
+            dashboard.href = "../pages/user-dashboard.html";
+            cartButton.classList.remove("d-none");
+
+            const cart = JSON.parse(
+                localStorage.getItem(`cart_${currentUser.id}`)
+            ) || [];
+            localStorage.setItem(`cart_${currentUser.id}`, JSON.stringify(cart));
+
         }
+
+    } else {
+        login.classList.remove("d-none");
+        register.classList.remove("d-none");
+
+        profile.classList.add("d-none");
+        dashboard.classList.add("d-none");
+        cartButton.classList.add("d-none");
     }
+}
 }
 
 customElements.define("my-navbar", MyNavbar);

@@ -69,9 +69,9 @@ function displayProduct(product, seller) {
         </div>
 
        
-        <button class="btn btn-primary col-6 "  onclick="buyNow()" ${product.stock <= 0 ? "disabled" : ""} >
+        <button class="btn btn-primary col-6 "  onclick="addToCart()" ${product.stock <= 0 ? "disabled" : ""} >
             <i class="fa-solid fa-cart-plus me-2"></i>
-            Buy Now
+            Add to Cart
         </button>
 
     </div>
@@ -101,55 +101,49 @@ function changeQuantity(value) {
     quantity.value = currentQuantity;
   }
 }
-async function buyNow() {
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-  if (!currentUser || currentUser.role !== "user") {
-    alertBox.textContent = "only registered users can buy products";
-    alertBox.className = "alert alert-danger";
-    return;
-  }
-  
+async function addToCart() {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-  const quantity = Number(document.getElementById("quantity").value);
-  const response = await fetch(`${API_URL}/products/${productId}`);
-  const product = await response.json();
-  if (quantity <= 0 || isNaN(quantity)) {
-    alertBox.textContent = "Please enter a valid quantity";
-    alertBox.className = "alert alert-danger";
-    return;
-  }
+    if (!currentUser || currentUser.role !== "user") {
+        alertBox.textContent = "only registered users can add products to cart";
+        alertBox.className = "alert alert-danger";
+        return;
+    }
 
-  if (quantity > product.stock) {
-    alertBox.textContent = "Not enough stock";
-    alertBox.className = "alert alert-danger";
+    const quantity = Number(document.getElementById("quantity").value);
+    const response = await fetch(`${API_URL}/products/${productId}`);
+    const product = await response.json();
 
-    return;
-  }
-  const totalAmount = product.price * quantity;
-  await fetch(`${API_URL}/orders`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      userId: currentUser.id,
-      productId: product.id,
-      quantity: quantity,
-      totalAmount: totalAmount,
-    }),
-  });
+    if ( quantity <= 0 || quantity > product.stock) {
+        alertBox.textContent = "please enter a valid quantity";
+        alertBox.className = "alert alert-danger";
+        return;
+    }
 
-  await fetch(`${API_URL}/products/${productId}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      stock: product.stock - quantity,
-    }),
-  });
-  alertBox.textContent = "Order buyed successfully!";
-  alertBox.className = "alert alert-success";
-  product.stock -= quantity;
-  displayProduct(product);
+    const cartId = `cart_${currentUser.id}`;
+    let cart = JSON.parse(localStorage.getItem(cartId));
+
+    const item = cart.find(cartItem => String(cartItem.productId) === String(product.id));
+    const existingQuantity = item ? Number(item.quantity) : 0;
+    const totalQuantity = existingQuantity + quantity;
+
+    if (totalQuantity > product.stock) {
+        alertBox.textContent = "Not enough stock";
+        alertBox.className = "alert alert-danger";
+        return;
+    }
+
+    if (item) {
+        item.quantity = totalQuantity;
+    } else {
+        cart.push({ productId: product.id, quantity: quantity });
+    }
+
+    localStorage.setItem(cartId, JSON.stringify(cart));
+
+    alertBox.textContent = "Product added to cart successfully!";
+    alertBox.className = "alert alert-success";
+
+    const navbar = document.querySelector("my-navbar");
+    if (navbar) navbar.updateNav();
 }
